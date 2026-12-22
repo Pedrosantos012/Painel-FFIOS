@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FF Premium">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>FF Premium Panel</title>
+<style>
+:root{color-scheme:dark;--red:#f01828;--bg:#09090c;--panel:#15151b;--muted:#92929e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#3b0a11 0,transparent 38%),var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:auto;padding:22px 18px 36px}.top{display:flex;align-items:center;justify-content:space-between;margin:12px 0 24px}.brand{font-size:26px;font-weight:950;letter-spacing:-1px}.brand span{color:var(--red)}.sub{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:800;margin-top:4px}.logo{width:50px;height:50px;border:1px solid #75202a;background:#2a0b10;border-radius:15px;display:grid;place-items:center;color:var(--red);font-size:25px}
+.card{background:linear-gradient(145deg,#1b1b22,#111116);border:1px solid #303039;border-radius:17px;padding:17px;margin:14px 0;box-shadow:0 10px 28px #0005}.status{display:flex;align-items:center;gap:10px}.dot{width:8px;height:8px;border-radius:50%;background:#36d17c;box-shadow:0 0 12px #36d17c}.muted{color:var(--muted);font-size:12px}.section{font-size:12px;font-weight:900;letter-spacing:1.6px;margin:25px 2px 5px}.hint{font-size:11px;color:var(--muted);margin:5px 2px 14px}.range{margin:19px 0}.rangehead{display:flex;justify-content:space-between;font-weight:650;font-size:14px}.num{color:var(--red);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--red);margin:12px 0 0}.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #303039}.toggle:last-child{border:0}.toggle strong{font-size:13px}.toggle small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.switch{appearance:none;width:45px;height:26px;border-radius:20px;background:#45454e;position:relative;flex:none;transition:.2s}.switch:checked{background:var(--red)}.switch:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:white;top:3px;left:3px;transition:.2s}.switch:checked:before{left:22px}.target{height:170px;background:#09090d;border:1px solid #303039;border-radius:13px;display:grid;place-items:center;position:relative;overflow:hidden;margin-top:14px}.cross{width:100px;height:100px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;position:relative}.cross:before,.cross:after{content:"";position:absolute;background:#f01828a8}.cross:before{height:130px;width:1px}.cross:after{width:130px;height:1px}.inner{width:54px;height:54px;border:1px solid #f0182899;border-radius:50%}.center{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red)}button{border:0;background:var(--red);color:white;font-weight:850;border-radius:12px;padding:14px 16px;width:100%;font-size:13px;margin-top:12px}button.secondary{background:#282830;border:1px solid #41414c}.note{font-size:10px;color:#777783;line-height:1.5;margin:20px 2px}.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#26262d;padding:11px 17px;border-radius:30px;font-size:12px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="brand">FF <span>PREMIUM</span></div><div class="sub">CONTROL PANEL • iOS</div></div><div class="logo">◎</div></header>
+<section class="card status"><i class="dot"></i><div><b style="font-size:12px">PAINEL PRONTO</b><div class="muted">Perfil local • Este dispositivo</div></div></section>
+<div class="section">SENSIBILIDADE</div><div class="hint">Organize seus valores preferidos (0–200)</div>
+<section class="card" id="sliders"></section>
+<div class="section">FERRAMENTAS</div><div class="hint">Recursos independentes para treino</div>
+<section class="card">
+<div class="toggle"><div><strong>Modo de treinamento</strong><small>Exercício visual dentro do painel</small></div><input class="switch" type="checkbox" id="training" checked></div>
+<div class="toggle"><div><strong>Alvo visual</strong><small>Mostrar retículo de prática</small></div><input class="switch" type="checkbox" id="reticle"></div>
+<div id="practice"><div style="font-weight:800;font-size:12px;margin-top:16px">TREINO DE PRECISÃO</div><div class="muted" style="margin-top:5px">Alvo ilustrativo: toque no centro para praticar coordenação.</div><div class="target" id="target"><div class="cross"><div class="inner"></div><i class="center"></i></div></div></div>
+<button class="secondary" id="reset">Restaurar valores iniciais</button>
+</section>
+<p class="note">Este painel não altera o Free Fire nem interfere em outros aplicativos. Não possui aimbot, injeção de código ou automação de disparos. Os controles organizam preferências e oferecem um exercício visual independente.</p>
+</main><div class="toast" id="toast">Salvo neste iPhone</div>
+<script>
+const defaults=[["Geral",190],["Red Dot",185],["Mira 2x",175],["Mira 4x",160]];
+const storeKey="ffpremium-settings-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey)||"{}")}catch(e){}
+const area=document.getElementById("sliders");
+defaults.forEach(([name,initial],i)=>{let v=Number(saved["s"+i]??initial);let row=document.createElement("div");row.className="range";row.innerHTML=`<div class="rangehead"><label>${name}</label><span class="num" id="n${i}">${v}</span></div><input aria-label="${name}" id="s${i}" type="range" min="0" max="200" step="1" value="${v}">`;area.appendChild(row);row.querySelector("input").addEventListener("input",e=>{document.getElementById("n"+i).textContent=e.target.value;save()})});
+["training","reticle"].forEach(id=>{document.getElementById(id).checked=saved[id]??(id==="training");document.getElementById(id).addEventListener("change",()=>{document.getElementById("practice").style.display=document.getElementById("training").checked?"block":"none";save()})});
+document.getElementById("practice").style.display=document.getElementById("training").checked?"block":"none";
+function save(){let data={};defaults.forEach((_,i)=>data["s"+i]=document.getElementById("s"+i).value);["training","reticle"].forEach(id=>data[id]=document.getElementById(id).checked);localStorage.setItem(storeKey,JSON.stringify(data));let t=document.getElementById("toast");t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),900)}
+document.getElementById("reset").addEventListener("click",()=>{defaults.forEach(([,v],i)=>{document.getElementById("s"+i).value=v;document.getElementById("n"+i).textContent=v});document.getElementById("training").checked=true;document.getElementById("reticle").checked=false;document.getElementById("practice").style.display="block";save()});
+document.getElementById("target").addEventListener("click",()=>{let t=document.getElementById("toast");t.textContent="Boa! Continue praticando";t.classList.add("show");setTimeout(()=>{t.classList.remove("show");t.textContent="Salvo neste iPhone"},900)});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
